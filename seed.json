@@ -1,0 +1,74 @@
+[
+  {
+    "action": "Spend the 300 expiring points in the points mall before New Year's Eve.",
+    "amount": "600 pts (300 expiring)",
+    "expires": "2026-12-31",
+    "name": "China Unicom points",
+    "status": "active",
+    "value_score": 6
+  },
+  {
+    "action": "Balance won't cover renewal; decide before Jan 19 or it stops (no debt).",
+    "amount": "$1.95 balance",
+    "expires": "2027-01-19",
+    "name": "AgentPhone US number",
+    "status": "active",
+    "value_score": 5
+  },
+  {
+    "action": "Back up anything on it before auto-shutdown; no charge after expiry.",
+    "amount": "2C2G free trial",
+    "expires": "2027-01-19",
+    "name": "Tencent Cloud Guangzhou trial VM",
+    "status": "active",
+    "value_score": 6
+  },
+  {
+    "action": "Only buy on a real discount; grey L / army-green M restock also alerts.",
+    "amount": "alert below ¥99.9",
+    "expires": "2027-01-15",
+    "name": "MH100 fleece price watch",
+    "status": "active",
+    "value_score": 4
+  },
+  {
+    "action": "Credit burns out around Mar 4 if running 24/7 - watch burn rate, stop before it bills.",
+    "amount": "¥300 credit, 200GB/mo free traffic",
+    "expires": "2027-03-19",
+    "name": "Alibaba Cloud HK trial",
+    "status": "active",
+    "value_score": 9
+  },
+  {
+    "action": "200 credits/hour while awake, free while asleep. Wake it only with a job ready.",
+    "amount": "3,000 credits (+2,000 first AI call)",
+    "expires": "2027-03-24",
+    "name": "Simular Box cloud PC",
+    "status": "active",
+    "value_score": 8
+  },
+  {
+    "action": "Daily claim now requires linking Matador; link hit an OAuth error on Dec 28, retry tomorrow. jay-box burns ~2.26 bolts/day.",
+    "amount": "298 bolts, daily claim paused for Matador link",
+    "expires": null,
+    "name": "Altare bolts",
+    "status": "active",
+    "value_score": 7
+  },
+  {
+    "action": "Persona passed after manual review; GPU/TPU quotas show in Settings, phone still unverified so GPU usability unconfirmed.",
+    "amount": "30h/week GPU, 20h/week TPU",
+    "expires": null,
+    "name": "Kaggle GPU quota",
+    "status": "locked",
+    "value_score": 9
+  },
+  {
+    "action": "Registered and API key created; key still to be saved securely and connected.",
+    "amount": "100k free calls/month",
+    "expires": null,
+    "name": "Keenable search API",
+    "status": "pending",
+    "value_score": 7
+  }
+]

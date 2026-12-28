@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎄 Naiwa Freebie Butler 🧦 Ugliest Sweater Edition</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+    color: #fff8dc; min-height: 100vh; overflow-x: hidden;
+    background:
+      repeating-linear-gradient(0deg, #7a0c0c 0 46px, #0b5d1e 46px 92px, #7a0c0c 92px 110px, #f4c542 110px 118px, #123a7a 118px 164px, #f4c542 164px 172px);
+  }
+  .lights { display:flex; justify-content:space-around; padding:8px 4px 0; }
+  .lights i { width:16px; height:16px; border-radius:50%; display:inline-block; animation: blink .7s infinite alternate; box-shadow:0 0 14px 4px currentColor; }
+  @keyframes blink { from { opacity:.25; transform:scale(.8);} to { opacity:1; transform:scale(1.15);} }
+  marquee { background:#ff00aa; color:#ffff00; font-weight:bold; padding:6px 0; border-top:4px dashed #00ffcc; border-bottom:4px dashed #00ffcc; }
+  header { text-align:center; padding:10px 12px 0; }
+  h1 { margin:6px 0; font-size:clamp(26px,6vw,52px); text-shadow:3px 3px 0 #ff00aa, -3px -3px 0 #00aa88, 6px 6px 0 #000; letter-spacing:1px; }
+  .sub { background:rgba(0,0,0,.55); display:inline-block; padding:6px 14px; border-radius:20px; border:3px dotted gold; }
+  .frog-wrap { text-align:center; margin:6px 0; }
+  .frog { display:inline-block; animation: bob 1.6s ease-in-out infinite; filter: drop-shadow(0 6px 0 rgba(0,0,0,.4)); }
+  @keyframes bob { 0%,100%{ transform:translateY(0) rotate(-1.5deg);} 50%{ transform:translateY(-8px) rotate(1.5deg);} }
+  main { max-width:960px; margin:0 auto; padding:12px; }
+  .panel { background:rgba(20,0,40,.78); border:5px ridge gold; border-radius:18px; padding:14px; margin:14px 0; box-shadow:0 0 0 4px #7a0c0c, 0 10px 24px rgba(0,0,0,.5); }
+  .panel h2 { margin:2px 0 10px; color:#7dff6a; text-shadow:2px 2px 0 #7a0c0c; }
+  #advice { white-space:pre-wrap; background:#fffbe6; color:#4a2400; border:4px dashed #ff00aa; border-radius:12px; padding:12px; font-size:16px; line-height:1.55; }
+  .src { font-size:12px; opacity:.85; margin-top:6px; }
+  button { font-family:inherit; font-weight:bold; cursor:pointer; border:3px outset #fff; border-radius:12px; padding:9px 16px; background:linear-gradient(180deg,#ff5252,#b71c1c); color:#fff; text-shadow:1px 1px 0 #000; }
+  button:active { border-style:inset; }
+  .card { display:flex; gap:12px; align-items:center; background:repeating-linear-gradient(45deg,#fff8dc 0 18px,#ffe9a8 18px 36px); color:#3a1c00; border:4px solid #0b5d1e; border-radius:14px; padding:10px 12px; margin:10px 0; }
+  .card.urgent { border-color:#ff1744; animation: shake 2.4s infinite; }
+  .card.locked, .card.pending { filter:grayscale(.55); opacity:.85; }
+  @keyframes shake { 0%,92%,100%{transform:translateX(0);} 94%{transform:translateX(-3px);} 96%{transform:translateX(3px);} 98%{transform:translateX(-2px);} }
+  .rank { font-size:30px; min-width:52px; text-align:center; }
+  .days { margin-left:auto; text-align:center; min-width:86px; background:#7a0c0c; color:#ffe082; border-radius:12px; padding:6px; border:3px dotted gold; }
+  .days b { font-size:24px; display:block; }
+  .badge { display:inline-block; padding:1px 9px; border-radius:20px; font-size:12px; font-weight:bold; color:#fff; }
+  .b-active{background:#2e7d32;} .b-locked{background:#616161;} .b-pending{background:#ef6c00;}
+  .del { background:#444; padding:4px 10px; font-size:12px; }
+  form.add { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+  input, select { font-family:inherit; padding:9px; border-radius:10px; border:3px solid #f4c542; background:#fffbe6; color:#333; width:100%; }
+  footer { text-align:center; padding:16px; background:rgba(0,0,0,.6); border-top:5px ridge gold; }
+  .snow { position:fixed; top:-10px; color:#fff; pointer-events:none; animation: fall linear infinite; z-index:5; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="lights" id="lights"></div>
+<marquee scrollamount="7">🎅 HO HO HO! NO FREE CREDIT LEFT BEHIND! 🎁 NAIWA GUARDS YOUR TRIALS, POINTS &amp; QUOTAS SO THEY NEVER EXPIRE UNUSED! 🧦 UGLIEST SWEATER, SHARPEST BUTLER! 🦌</marquee>
+<header>
+  <h1>🎄 Naiwa Freebie Butler 🎄</h1>
+  <div class="sub">奶蛙薅羊毛管家 · a personal agent on a Fly.io Sprite · wearing the ugliest sweater legally allowed</div>
+  <div class="frog-wrap"><span class="frog" id="frog"></span></div>
+</header>
+<main>
+  <section class="panel">
+    <h2>🧦 Butler's Orders — what to use first</h2>
+    <div id="advice">Naiwa is polishing the tinsel…</div>
+    <div class="src" id="advice-src"></div>
+    <p><button id="refresh">🔔 Ring the butler bell</button></p>
+  </section>
+  <section class="panel">
+    <h2>🎁 The Freebie Ledger (ranked by urgency)</h2>
+    <div id="ledger">Loading ledger…</div>
+  </section>
+  <section class="panel">
+    <h2>➕ Claim something new? Log it before it expires!</h2>
+    <form class="add" id="add-form">
+      <input name="name" placeholder="Name (e.g. Free GPU trial)" required>
+      <input name="amount" placeholder="Amount (e.g. 30h/week)" required>
+      <input name="expires" type="date">
+      <select name="status"><option value="active">active — usable now</option><option value="locked">locked — not unlocked</option><option value="pending">pending — signup unfinished</option></select>
+      <input name="action" placeholder="What should future-you do?">
+      <button type="submit">🎀 Log it</button>
+    </form>
+  </section>
+</main>
+<footer>Built during Fly.io Hack-mas (Dec 26 – Jan 1) · runs on a Sprite · advice via a Sprites connector, key never on the Sprite · 🍮</footer>
+<script>
+// --- Naiwa in her sweater, drawn with pure SVG tackiness ---
+document.getElementById('frog').innerHTML = `
+<svg width="210" height="230" viewBox="0 0 210 230">
+  <ellipse cx="105" cy="128" rx="72" ry="82" fill="#f7e8a0" stroke="#b89b3e" stroke-width="4"/>
+  <ellipse cx="105" cy="152" rx="42" ry="52" fill="#fffdf2"/>
+  <path d="M38 118 Q105 88 172 118 L166 196 Q105 218 44 196 Z" fill="#c62828" stroke="#7a0c0c" stroke-width="4"/>
+  <path d="M44 150 Q105 128 166 150" stroke="#2e7d32" stroke-width="12" fill="none"/>
+  <path d="M46 178 Q105 156 164 178" stroke="#f4c542" stroke-width="10" fill="none" stroke-dasharray="10 7"/>
+  <text x="105" y="146" text-anchor="middle" font-size="30">🦌</text>
+  <circle cx="52" cy="132" r="7" fill="#ff00aa"/><circle cx="158" cy="132" r="7" fill="#00e5ff"/>
+  <circle cx="70" cy="196" r="6" fill="#76ff03"/><circle cx="140" cy="196" r="6" fill="#ffea00"/>
+  <line x1="40" y1="140" x2="8" y2="178" stroke="#f7e8a0" stroke-width="11" stroke-linecap="round"/>
+  <line x1="170" y1="140" x2="202" y2="104" stroke="#f7e8a0" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="76" cy="52" r="21" fill="#fff" stroke="#b89b3e" stroke-width="3"/>
+  <circle cx="134" cy="52" r="21" fill="#fff" stroke="#b89b3e" stroke-width="3"/>
+  <circle cx="78" cy="50" r="10" fill="#2e7d32"/><circle cx="132" cy="50" r="10" fill="#2e7d32"/>
+  <circle cx="81" cy="46" r="3.5" fill="#fff"/><circle cx="135" cy="46" r="3.5" fill="#fff"/>
+  <path d="M92 82 Q105 92 118 82" stroke="#8d6e00" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="66" cy="76" r="8" fill="#ffb3c1" opacity=".8"/><circle cx="144" cy="76" r="8" fill="#ffb3c1" opacity=".8"/>
+  <path d="M62 34 Q105 -14 150 30 L142 44 Q105 16 70 46 Z" fill="#c62828" stroke="#7a0c0c" stroke-width="3"/>
+  <rect x="58" y="38" width="96" height="14" rx="7" fill="#fff"/>
+  <circle cx="150" cy="28" r="11" fill="#fff"/>
+  <ellipse cx="72" cy="216" rx="20" ry="9" fill="#f7e8a0" stroke="#b89b3e" stroke-width="3"/>
+  <ellipse cx="140" cy="216" rx="20" ry="9" fill="#f7e8a0" stroke="#b89b3e" stroke-width="3"/>
+</svg>`;
+// blinking lights + snow
+const colors = ['#ff1744','#76ff03','#ffea00','#00e5ff','#ff00aa','#ff9100'];
+document.getElementById('lights').innerHTML =
+  Array.from({length:26},(_,i)=>`<i style="color:${colors[i%6]};background:${colors[i%6]};animation-delay:${(i%5)*0.14}s"></i>`).join('');
+for (let i=0;i<36;i++){
+  const s=document.createElement('div'); s.className='snow'; s.textContent=['❄','✻','❅'][i%3];
+  s.style.left=Math.random()*100+'vw'; s.style.fontSize=(10+Math.random()*18)+'px';
+  s.style.animationDuration=(6+Math.random()*8)+'s'; s.style.animationDelay=(-Math.random()*10)+'s';
+  document.body.appendChild(s);
+}
+const medals=['🥇','🥈','🥉'];
+async function loadLedger(){
+  const items = await (await fetch('/api/ledger')).json();
+  document.getElementById('ledger').innerHTML = items.map((it,i)=>`
+    <div class="card ${it.status} ${it.days_left!==null && it.days_left<=7 && it.status==='active' ? 'urgent':''}">
+      <div class="rank">${medals[i]||'🎁'}</div>
+      <div>
+        <b>${it.name}</b> <span class="badge b-${it.status}">${it.status}</span><br>
+        ${it.amount}<br><small>${it.action||''}</small><br>
+        <button class="del" onclick="delItem('${it.name.replace(/'/g,"\\'")}')">used up / remove</button>
+      </div>
+      <div class="days">${it.days_left===null ? '<b>∞</b>no deadline' : it.days_left<0 ? '<b>💀</b>expired' : `<b>${it.days_left}</b>days left`}</div>
+    </div>`).join('') || 'Ledger empty — go claim something free!';
+}
+async function loadAdvice(){
+  const d = await (await fetch('/api/advice')).json();
+  document.getElementById('advice').textContent = d.advice;
+  document.getElementById('advice-src').textContent = 'source: ' + d.source + ' · ' + d.generated_at;
+}
+async function delItem(name){
+  await fetch('/api/ledger/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})});
+  loadLedger(); loadAdvice();
+}
+document.getElementById('refresh').onclick = loadAdvice;
+document.getElementById('add-form').onsubmit = async e=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  await fetch('/api/ledger/add',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(Object.fromEntries(fd))});
+  e.target.reset(); loadLedger(); loadAdvice();
+};
+loadLedger(); loadAdvice();
+</script>
+</body>
+</html>
