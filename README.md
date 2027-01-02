@@ -5,6 +5,14 @@ on a Fly.io Sprite and guards every free credit, trial, point and quota you
 own so none of them expire unused — while wearing the ugliest Christmas
 sweater legally allowed.
 
+## Live demo
+
+**Backup demo (current): https://concord-operating-log-registry.trycloudflare.com**
+
+The original Sprite demo (naiwa-hackmas-cal5z.sprites.app) went offline when the
+Fly.io welcome credit ran out, so the same app now runs on a free backup server.
+Note: this is a temporary tunnel URL and may change if the server restarts.
+
 ## What it does
 - **Freebie ledger** seeded with real accounts: expiring carrier points,
   cloud trial VMs/credits, GPU quotas, price watches — each with amount,
